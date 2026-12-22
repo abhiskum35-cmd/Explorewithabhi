@@ -3,26 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050510">
-
-  <title>ExploreWithAbhi | Abhishek World</title>
-
+  <title>ExploreWithAbhi</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <h1>WELCOME TO</h1>
+  <section id="welcome">
+    <h1>WELCOME TO</h1>
+    <h2>ABHISHEK WORLD 🌍</h2>
+    <p>Don't Just Visit, Experience the World of Abhishek!</p>
+    <button onclick="showProfile()">ENTER MY WORLD →</button>
+  </section>
 
-  <h2>ABHISHEK WORLD 🌍</h2>
+  <section id="profile" style="display:none">
+    <h1>MY PROFILE</h1>
+    <div style="font-size:90px">👤</div>
+    <h2>ABHISHEK</h2>
+    <p>
+      <a href="https://instagram.com/xabhi.xvn"
+         target="_blank" style="color:#60a5fa">
+        @xabhi.xvn
+      </a>
+    </p>
+    <button onclick="alert('Game Zone coming soon!')">
+      EXPLORE →
+    </button>
+  </section>
 
-  <p>
-    Don't Just Visit, Experience the World of Abhishek!
-  </p>
-
-  <button onclick="alert('Welcome to Abhishek World!')">
-    ENTER MY WORLD →
-  </button>
+  <script>
+    function showProfile() {
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("profile").style.display = "block";
+    }
+  </script>
 
 </body>
 </html>

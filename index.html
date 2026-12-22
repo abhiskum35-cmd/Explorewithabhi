@@ -25,16 +25,34 @@
         @xabhi.xvn
       </a>
     </p>
-    <button onclick="alert('Game Zone coming soon!')">
+   <button onclick="showGames()">
       EXPLORE →
     </button>
   </section>
+<section id="games" style="display:none">
+  <h1>🎮 GAME ZONE</h1>
+  <p>Welcome to Abhishek's Game Zone!</p>
+  <button onclick="alert('Racing Game Coming Soon!')">🏎️ RACING</button>
 
+<button onclick="alert('Ludo Coming Soon!')">🎲 LUDO</button>
+
+<button onclick="alert('Tic Tac Toe Coming Soon!')">❌ TIC TAC TOE</button>
+  <button onclick="backToProfile()">← BACK</button>
+</section>
   <script>
     function showProfile() {
       document.getElementById("welcome").style.display = "none";
       document.getElementById("profile").style.display = "block";
     }
+    function showGames() {
+  document.getElementById("profile").style.display = "none";
+  document.getElementById("games").style.display = "block";
+}
+
+function backToProfile() {
+  document.getElementById("games").style.display = "none";
+  document.getElementById("profile").style.display = "block";
+}
   </script>
 
 </body>

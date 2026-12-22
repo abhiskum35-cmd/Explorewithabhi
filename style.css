@@ -172,3 +172,8 @@ button {
     text-shadow: 0 0 8px #a855f7;
   }
 }
+button:active {
+  transform: scale(0.94);
+  box-shadow: 0 0 20px #00eaff;
+  transition: 0.1s;
+}

@@ -51,10 +51,22 @@
 </section>
   <script>
     function showProfile() {
+      toggleMusic();
   document.getElementById("welcome").style.display = "none";
   document.getElementById("profile").style.display = "block";
 }
+function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
 
+  if (music.paused) {
+    music.play();
+    btn.innerText = "🔇 MUSIC OFF";
+  } else {
+    music.pause();
+    btn.innerText = "🎵 MUSIC ON";
+  }
+}
 function showGames() {
   document.getElementById("profile").style.display = "none";
   document.getElementById("games").style.display = "block";
@@ -256,4 +268,9 @@ function moveCar(direction) {
   </script>
 
 </body>
+  <audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_946b2f5f5b.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 MUSIC ON</button>
 </html>

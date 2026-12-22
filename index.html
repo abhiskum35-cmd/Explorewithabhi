@@ -32,7 +32,17 @@
 <section id="games" style="display:none">
   <h1>🎮 GAME ZONE</h1>
   <p>Welcome to Abhishek's Game Zone!</p>
-  <button onclick="alert('Racing Game Coming Soon!')">🏎️ RACING</button>
+  <div id="raceGame">
+  <h2>🏎️ NEON RACING</h2>
+  <canvas id="raceCanvas" width="320" height="450"></canvas>
+    <div>
+  <button onclick="moveCar('left')">⬅️ LEFT</button>
+  <button onclick="moveCar('right')">RIGHT ➡️</button>
+</div>
+<p id="raceScore">Score: 0</p>
+  <br>
+  <button onclick="startRace()">START RACE</button>
+</div>
 
 <button onclick="alert('Ludo Coming Soon!')">🎲 LUDO</button>
 
@@ -52,6 +62,145 @@
 function backToProfile() {
   document.getElementById("games").style.display = "none";
   document.getElementById("profile").style.display = "block";
+}
+    let audioCtx;
+
+function playSound(type) {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audioCtx.state === "suspended") audioCtx.resume();
+
+  const oscillator = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  if (type === "start") {
+    oscillator.frequency.value = 180;
+    oscillator.type = "sawtooth";
+    gain.gain.value = 0.12;
+  } else if (type === "crash") {
+    oscillator.frequency.value = 65;
+    oscillator.type = "square";
+    gain.gain.value = 0.18;
+  } else {
+    oscillator.frequency.value = 550;
+    oscillator.type = "sine";
+    gain.gain.value = 0.06;
+  }
+
+  oscillator.start();
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioCtx.currentTime + 0.25
+  );
+  oscillator.stop(audioCtx.currentTime + 0.25);
+}
+    let raceRunning = false;
+let carX = 140;
+let obstacles = [];
+let score = 0;
+let raceFrame;
+
+const canvas = document.getElementById("raceCanvas");
+const ctx = canvas.getContext("2d");
+
+function drawRace() {
+  ctx.fillStyle = "#15152b";
+  ctx.fillRect(0, 0, 320, 450);
+
+  ctx.fillStyle = "#555";
+  ctx.fillRect(45, 0, 230, 450);
+
+  ctx.strokeStyle = "white";
+  ctx.setLineDash([20, 20]);
+  ctx.beginPath();
+  ctx.moveTo(160, 0);
+  ctx.lineTo(160, 450);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#00eaff";
+  ctx.fillRect(carX, 370, 40, 65);
+
+  ctx.fillStyle = "#ff3366";
+  obstacles.forEach(function(o) {
+    ctx.fillRect(o.x, o.y, 40, 60);
+  });
+}
+
+function startRace() {
+  if (raceRunning) return;
+playSound("start");
+  raceRunning = true;
+  carX = 140;
+  obstacles = [];
+  score = 0;
+
+  function gameLoop() {
+    if (!raceRunning) return;
+
+    ctx.clearRect(0, 0, 320, 450);
+
+    if (Math.random() < 0.025) {
+      obstacles.push({
+        x: Math.random() < 0.5 ? 65 : 215,
+        y: -60
+      });
+    }
+
+    obstacles.forEach(function(o) {
+      o.y += 4;
+
+      if (
+        o.y + 60 > 370 &&
+        o.y < 435 &&
+        carX < o.x + 40 &&
+        carX + 40 > o.x
+      ) {
+        playSound("crash");
+        raceRunning = false;
+        alert("Game Over! Score: " + score);
+      }
+    });
+
+    obstacles = obstacles.filter(function(o) {
+      if (o.y > 450) {
+        score++;
+        return false;
+      }
+      return true;
+    });
+
+    document.getElementById("raceScore").innerText =
+      "Score: " + score;
+
+    drawRace();
+
+    if (raceRunning) {
+      raceFrame = requestAnimationFrame(gameLoop);
+    }
+  }
+
+  gameLoop();
+}
+
+function moveCar(direction) {
+  playSound("click");
+  if (!raceRunning) return;
+
+  if (direction === "left" && carX > 65) {
+    carX -= 75;
+  }
+
+  if (direction === "right" && carX < 215) {
+    carX += 75;
+  }
+
+  drawRace();
 }
   </script>
 

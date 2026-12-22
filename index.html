@@ -108,33 +108,65 @@ let raceFrame;
 const canvas = document.getElementById("raceCanvas");
 const ctx = canvas.getContext("2d");
 
+let roadOffset = 0;
+
 function drawRace() {
-  ctx.fillStyle = "#15152b";
+  // Background
+  ctx.fillStyle = "#07111f";
   ctx.fillRect(0, 0, 320, 450);
 
-  ctx.fillStyle = "#555";
-  ctx.fillRect(45, 0, 230, 450);
+  // Road
+  ctx.fillStyle = "#303744";
+  ctx.fillRect(35, 0, 250, 450);
 
-  ctx.strokeStyle = "white";
-  ctx.setLineDash([20, 20]);
-  ctx.beginPath();
-  ctx.moveTo(160, 0);
-  ctx.lineTo(160, 450);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
+  // Road edges
   ctx.fillStyle = "#00eaff";
-  ctx.fillRect(carX, 370, 40, 65);
+  ctx.fillRect(35, 0, 4, 450);
+  ctx.fillRect(281, 0, 4, 450);
 
-  ctx.fillStyle = "#ff3366";
+  // Moving lane markings
+  ctx.fillStyle = "white";
+  for (let y = -40; y < 450; y += 90) {
+    ctx.fillRect(157, y + roadOffset, 6, 45);
+  }
+
+  roadOffset = (roadOffset + 5) % 90;
+
+  // Sports car body
+  ctx.fillStyle = "#00eaff";
+  ctx.beginPath();
+  ctx.moveTo(carX + 20, 365);
+  ctx.lineTo(carX + 5, 385);
+  ctx.lineTo(carX + 5, 425);
+  ctx.lineTo(carX + 35, 425);
+  ctx.lineTo(carX + 35, 385);
+  ctx.closePath();
+  ctx.fill();
+
+  // Car windows
+  ctx.fillStyle = "#10243c";
+  ctx.fillRect(carX + 11, 382, 18, 25);
+
+  // Headlights
+  ctx.fillStyle = "#fff799";
+  ctx.fillRect(carX + 7, 368, 8, 5);
+  ctx.fillRect(carX + 25, 368, 8, 5);
+
+  // Traffic cars
   obstacles.forEach(function(o) {
-    ctx.fillRect(o.x, o.y, 40, 60);
+    ctx.fillStyle = "#ff3366";
+    ctx.fillRect(o.x + 5, o.y, 30, 60);
+    ctx.fillStyle = "#182033";
+    ctx.fillRect(o.x + 10, o.y + 12, 20, 18);
+    ctx.fillStyle = "#ffcc00";
+    ctx.fillRect(o.x + 7, o.y + 52, 7, 5);
+    ctx.fillRect(o.x + 26, o.y + 52, 7, 5);
   });
 }
-
 function startRace() {
   if (raceRunning) return;
-playSound("start");
+
+  playSound("start");
   raceRunning = true;
   carX = 140;
   obstacles = [];
@@ -143,13 +175,48 @@ playSound("start");
   function gameLoop() {
     if (!raceRunning) return;
 
-    ctx.clearRect(0, 0, 320, 450);
-
     if (Math.random() < 0.025) {
       obstacles.push({
         x: Math.random() < 0.5 ? 65 : 215,
         y: -60
       });
+    }
+
+    obstacles.forEach(function(o) {
+      o.y += 5;
+
+      if (
+        o.y + 60 > 365 &&
+        o.y < 430 &&
+        carX < o.x + 40 &&
+        carX + 40 > o.x
+      ) {
+        playSound("crash");
+        raceRunning = false;
+        alert("💥 GAME OVER! Score: " + score);
+      }
+    });
+
+    obstacles = obstacles.filter(function(o) {
+      if (o.y > 450) {
+        score++;
+        return false;
+      }
+      return true;
+    });
+
+    document.getElementById("raceScore").innerText =
+      "Score: " + score;
+
+    drawRace();
+
+    if (raceRunning) {
+      raceFrame = requestAnimationFrame(gameLoop);
+    }
+  }
+
+  gameLoop();
+}
     }
 
     obstacles.forEach(function(o) {
@@ -189,8 +256,9 @@ playSound("start");
 }
 
 function moveCar(direction) {
-  playSound("click");
   if (!raceRunning) return;
+
+  playSound("click");
 
   if (direction === "left" && carX > 65) {
     carX -= 75;
@@ -201,6 +269,7 @@ function moveCar(direction) {
   }
 
   drawRace();
+}
 }
   </script>
 

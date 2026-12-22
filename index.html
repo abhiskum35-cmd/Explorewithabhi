@@ -60,17 +60,50 @@
 }
 
 function backToProfile() {
+  raceRunning = false;
+stopEngine();
   document.getElementById("games").style.display = "none";
   document.getElementById("profile").style.display = "block";
 }
     let audioCtx;
+let engineOsc;
+let engineGain;
+
+function startEngine() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  audioCtx.resume();
+
+  if (engineOsc) return;
+
+  engineOsc = audioCtx.createOscillator();
+  engineGain = audioCtx.createGain();
+
+  engineOsc.type = "sawtooth";
+  engineOsc.frequency.value = 90;
+  engineGain.gain.value = 0.035;
+
+  engineOsc.connect(engineGain);
+  engineGain.connect(audioCtx.destination);
+  engineOsc.start();
+}
+
+function stopEngine() {
+  if (engineOsc) {
+    engineOsc.stop();
+    engineOsc = null;
+    engineGain = null;
+  }
+}
 
 function playSound(type) {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
 
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  audioCtx.resume();
 
   const oscillator = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
@@ -78,26 +111,16 @@ function playSound(type) {
   oscillator.connect(gain);
   gain.connect(audioCtx.destination);
 
-  if (type === "start") {
-    oscillator.frequency.value = 180;
-    oscillator.type = "sawtooth";
-    gain.gain.value = 0.12;
-  } else if (type === "crash") {
-    oscillator.frequency.value = 65;
-    oscillator.type = "square";
-    gain.gain.value = 0.18;
-  } else {
-    oscillator.frequency.value = 550;
-    oscillator.type = "sine";
-    gain.gain.value = 0.06;
-  }
+  oscillator.frequency.value = type === "crash" ? 65 : 550;
+  oscillator.type = type === "crash" ? "square" : "sine";
+  gain.gain.value = type === "crash" ? 0.15 : 0.05;
 
   oscillator.start();
   gain.gain.exponentialRampToValueAtTime(
     0.001,
-    audioCtx.currentTime + 0.25
+    audioCtx.currentTime + 0.3
   );
-  oscillator.stop(audioCtx.currentTime + 0.25);
+  oscillator.stop(audioCtx.currentTime + 0.3);
 }
     let raceRunning = false;
 let carX = 140;
@@ -166,8 +189,9 @@ function drawRace() {
 function startRace() {
   if (raceRunning) return;
 
-  playSound("start");
+ startEngine();
   raceRunning = true;
+  startEngine();
   carX = 140;
   obstacles = [];
   score = 0;
@@ -192,6 +216,7 @@ function startRace() {
         carX + 40 > o.x
       ) {
         playSound("crash");
+        stopEngine();
         raceRunning = false;
         alert("💥 GAME OVER! Score: " + score);
       }

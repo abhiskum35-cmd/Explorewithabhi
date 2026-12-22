@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  overflow: hidden;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+
+  background:
+    radial-gradient(ellipse at 20% 30%, #26105c 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #071e57 0%, transparent 45%),
+    #050510;
+
+  animation: backgroundGlow 8s ease-in-out infinite alternate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#8b5cf6 1px, transparent 1px),
+    radial-gradient(#38bdf8 1px, transparent 1px);
+  background-size: 65px 65px, 95px 95px;
+  opacity: 0.35;
+  animation: stars 15s linear infinite;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(24px, 5vw, 45px);
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+  color: #ffffff;
+  text-shadow: 0 0 15px #38bdf8;
+  animation: fadeIn 1.5s ease;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(30px, 7vw, 65px);
+  font-weight: 900;
+  color: #60a5fa;
+  text-shadow:
+    0 0 10px #3b82f6,
+    0 0 25px #6366f1,
+    0 0 45px #a855f7;
+  margin-bottom: 25px;
+  animation: pulse 3s infinite alternate;
+}
+
+p {
+  font-size: clamp(14px, 2.5vw, 19px);
+  color: #d8d8ff;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+button {
+  padding: 16px 32px;
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #172554, #581c87);
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #3b82f6;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 15px #38bdf8,
+    0 0 35px #8b5cf6;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px #3b82f6; }
+  to { text-shadow: 0 0 30px #a855f7, 0 0 55px #3b82f6; }
+}
+
+@keyframes backgroundGlow {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(35deg); }
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-65px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

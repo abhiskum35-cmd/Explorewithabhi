@@ -51,21 +51,48 @@
 </section>
   <script>
     function showProfile() {
-      toggleMusic();
+     
   document.getElementById("welcome").style.display = "none";
   document.getElementById("profile").style.display = "block";
 }
+let musicOscillators = [];
+let musicGainNode;
+
 function toggleMusic() {
-  const music = document.getElementById("bgMusic");
   const btn = document.getElementById("musicBtn");
 
-  if (music.paused) {
-    music.play();
-    btn.innerText = "🔇 MUSIC OFF";
-  } else {
-    music.pause();
+  if (musicOscillators.length > 0) {
+    musicOscillators.forEach(function(osc) {
+      osc.stop();
+    });
+
+    musicOscillators = [];
+    musicGainNode = null;
     btn.innerText = "🎵 MUSIC ON";
+    return;
   }
+
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  audioCtx.resume();
+
+  musicGainNode = audioCtx.createGain();
+  musicGainNode.gain.value = 0.035;
+  musicGainNode.connect(audioCtx.destination);
+
+  [110, 164.81, 220].forEach(function(freq) {
+    const osc = audioCtx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    osc.connect(musicGainNode);
+    osc.start();
+    musicOscillators.push(osc);
+  });
+
+  btn.innerText = "🔇 MUSIC OFF";
+}
 }
 function showGames() {
   document.getElementById("profile").style.display = "none";
@@ -268,9 +295,6 @@ function moveCar(direction) {
   </script>
 
 </body>
-  <audio id="bgMusic" loop>
-  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_946b2f5f5b.mp3" type="audio/mpeg">
-</audio>
-
+ 
 <button id="musicBtn" onclick="toggleMusic()">🎵 MUSIC ON</button>
 </html>

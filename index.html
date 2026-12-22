@@ -174,13 +174,15 @@ function stopEngine() {
   }
 }
 document.addEventListener("click", function(event) {
-  if (event.target.matches("h1, h2, p, a")) {
-    event.target.classList.remove("textTap");
-    void event.target.offsetWidth;
-    event.target.classList.add("textTap");
+  const target = event.target.closest("h1, h2, p, a");
 
-    playSound("click");
-  }
+  if (!target) return;
+
+  target.classList.remove("textTap");
+  void target.offsetWidth;
+  target.classList.add("textTap");
+
+  playSound("click");
 });
 function playSound(type) {
   if (!audioCtx) {

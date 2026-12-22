@@ -173,7 +173,15 @@ function stopEngine() {
     engineGain = null;
   }
 }
+document.addEventListener("click", function(event) {
+  if (event.target.matches("h1, h2, p, a")) {
+    event.target.classList.remove("textTap");
+    void event.target.offsetWidth;
+    event.target.classList.add("textTap");
 
+    playSound("click");
+  }
+});
 function playSound(type) {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();

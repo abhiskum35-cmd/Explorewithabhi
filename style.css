@@ -110,3 +110,46 @@ button:hover {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
+/* MOBILE RESPONSIVE FIX */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 16px;
+  justify-content: center;
+}
+
+section {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+}
+
+button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    font-size: clamp(25px, 8vw, 42px);
+  }
+
+  p {
+    margin-bottom: 24px;
+  }
+
+  button {
+    padding: 14px 18px;
+    font-size: 12px;
+  }
+}

@@ -177,3 +177,21 @@ button:active {
   box-shadow: 0 0 20px #00eaff;
   transition: 0.1s;
 }
+#profile div:has(button) {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+#profile button {
+  margin: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#profile button:active {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 22px #00eaff;
+}

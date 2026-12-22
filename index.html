@@ -84,27 +84,45 @@ function toggleMusic() {
     392, 493.88, 523.25, 440
   ];
 
-  function playNote() {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+function playNote() {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
 
-    osc.type = "triangle";
-    osc.frequency.value = melody[musicStep];
+  osc.type = "triangle";
+  osc.frequency.value = melody[musicStep];
 
-    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001, audioCtx.currentTime + 0.35
-    );
+  gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, audioCtx.currentTime + 0.35
+  );
 
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
 
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.4);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.4);
 
-    musicStep = (musicStep + 1) % melody.length;
-  }
+  // Soft bass beat
+  const bass = audioCtx.createOscillator();
+  const bassGain = audioCtx.createGain();
+
+  bass.type = "sine";
+  bass.frequency.value = 55;
+
+  bassGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+  bassGain.gain.exponentialRampToValueAtTime(
+    0.001, audioCtx.currentTime + 0.25
+  );
+
+  bass.connect(bassGain);
+  bassGain.connect(audioCtx.destination);
+
+  bass.start();
+  bass.stop(audioCtx.currentTime + 0.3);
+
+  musicStep = (musicStep + 1) % melody.length;
+}
 
   playNote();
   musicTimer = setInterval(playNote, 350);

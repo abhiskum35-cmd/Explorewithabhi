@@ -58,16 +58,15 @@
 let musicOscillators = [];
 let musicGainNode;
 
+let musicTimer;
+let musicStep = 0;
+
 function toggleMusic() {
   const btn = document.getElementById("musicBtn");
 
-  if (musicOscillators.length > 0) {
-    musicOscillators.forEach(function(osc) {
-      osc.stop();
-    });
-
-    musicOscillators = [];
-    musicGainNode = null;
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
     btn.innerText = "🎵 MUSIC ON";
     return;
   }
@@ -78,18 +77,37 @@ function toggleMusic() {
 
   audioCtx.resume();
 
-  musicGainNode = audioCtx.createGain();
-  musicGainNode.gain.value = 0.035;
-  musicGainNode.connect(audioCtx.destination);
+  const melody = [
+    440, 523.25, 659.25, 523.25,
+    392, 440, 523.25, 659.25,
+    493.88, 587.33, 659.25, 587.33,
+    392, 493.88, 523.25, 440
+  ];
 
-  [110, 164.81, 220].forEach(function(freq) {
+  function playNote() {
     const osc = audioCtx.createOscillator();
-    osc.type = "sine";
-    osc.frequency.value = freq;
-    osc.connect(musicGainNode);
+    const gain = audioCtx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.value = melody[musicStep];
+
+    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001, audioCtx.currentTime + 0.35
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
     osc.start();
-    musicOscillators.push(osc);
-  });
+    osc.stop(audioCtx.currentTime + 0.4);
+
+    musicStep = (musicStep + 1) % melody.length;
+  }
+
+  playNote();
+  musicTimer = setInterval(playNote, 350);
 
   btn.innerText = "🔇 MUSIC OFF";
 }

@@ -77,6 +77,21 @@
 
   <button onclick="closeLudo()">← ALL GAMES</button>
 </div>
+  <div id="ludoGame" class="arcade-card" style="display:none">
+  <h2>🎲 LUDO GAME</h2>
+  <p id="ludoStatus">Roll the dice!</p>
+
+  <div id="ludoBoard">
+    <div class="ludo-home red">🔴</div>
+    <div class="ludo-home green">🟢</div>
+    <div class="ludo-home yellow">🟡</div>
+    <div class="ludo-home blue">🔵</div>
+  </div>
+
+  <h2 id="diceResult">🎲</h2>
+  <button onclick="rollLudoDice()">ROLL DICE</button>
+  <button onclick="closeLudoGame()">← EXIT LUDO</button>
+</div>
 <div class="arcade-card" id="raceGame" style="display:none">
   <h2>🏎️ NEON RACING</h2>
   <canvas id="raceCanvas" width="320" height="450"></canvas>
@@ -189,14 +204,33 @@ function closeLudo() {
   document.getElementById("gameMenu").style.display = "block";
   playSound("click");
 }
-    function selectLudoMode(players) {
-  playSound("click");
+    let ludoPlayers = 1;
 
-  if (players === 1) {
-    alert("1 Player vs Computer selected!");
-  } else {
-    alert(players + " Players selected!");
-  }
+function selectLudoMode(players) {
+  ludoPlayers = players;
+
+  document.getElementById("ludoMenu").style.display = "none";
+  document.getElementById("ludoGame").style.display = "block";
+
+  document.getElementById("ludoStatus").innerText =
+    players === 1 ? "YOU vs COMPUTER" : players + " PLAYERS";
+
+  playSound("click");
+}
+function rollLudoDice() {
+  const dice = Math.floor(Math.random() * 6) + 1;
+
+  document.getElementById("diceResult").innerText = "🎲 " + dice;
+  document.getElementById("ludoStatus").innerText =
+    "You rolled " + dice + "!";
+
+  playSound("click");
+}
+
+function closeLudoGame() {
+  document.getElementById("ludoGame").style.display = "none";
+  document.getElementById("ludoMenu").style.display = "block";
+  playSound("click");
 }
 function openRace() {
   document.getElementById("gameMenu").style.display = "none";

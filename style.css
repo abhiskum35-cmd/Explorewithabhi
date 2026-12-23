@@ -378,7 +378,8 @@ section {
 .gamezone-btn:hover {
   box-shadow: 0 0 25px #00eaff, 0 0 40px #2563eb;
 }
-/* FIXED RESPONSIVE LUDO BOARD */
+/* LUDO BOARD - CLEAN RESPONSIVE DESIGN */
+
 #ludoGame {
   width: 100%;
   max-width: 100%;
@@ -386,93 +387,44 @@ section {
   overflow: hidden;
 }
 
-#ludoBoard {
+#ludoBoard.real-ludo {
   width: min(85vw, 360px);
   max-width: 100%;
   aspect-ratio: 1 / 1;
   margin: 20px auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  position: relative;
   border: 5px solid white;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 0 25px #00eaff;
 }
 
-.ludo-home {
+.real-ludo .ludo-home {
   min-width: 0;
   min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  border: 2px solid white;
-  overflow: hidden;
-}
-
-.ludo-home::after {
-  content: "●  ●\A ●  ●";
-  white-space: pre;
-  font-size: clamp(14px, 5vw, 25px);
-  line-height: 1.5;
-  color: #aaa;
-  background: white;
-  border: 5px solid rgba(255,255,255,0.7);
-  border-radius: 12px;
-  padding: clamp(4px, 2vw, 10px);
-  text-shadow: 0 0 5px black;
-}
-
-.ludo-home.red { background: #e53935; }
-.ludo-home.green { background: #16a34a; }
-.ludo-home.yellow { background: #eab308; }
-.ludo-home.blue { background: #2563eb; }
-
-#ludoStatus {
-  color: #00eaff;
-  font-weight: bold;
-}
-
-@media (max-width: 600px) {
-  #ludoBoard {
-    width: min(85vw, 340px);
-  }
-
-  #ludoGame button {
-    margin: 6px;
-    padding: 12px;
-    font-size: 11px;
-  }
-/* LUDO BOARD LAYOUT */
-.real-ludo {
-  width: min(90vw, 360px);
-  aspect-ratio: 1;
-  margin: 20px auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  position: relative;
-  border: 5px solid white;
-  box-shadow: 0 0 25px #00eaff;
-}
-
-.real-ludo .ludo-home {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   place-items: center;
   border: 2px solid white;
-  padding: 18px;
+  padding: clamp(5px, 3vw, 18px);
+  position: relative;
+}
+
+.real-ludo .ludo-home::after {
+  content: none;
 }
 
 .real-ludo .ludo-home span {
-  width: 28px;
-  height: 28px;
+  width: clamp(17px, 6vw, 28px);
+  height: clamp(17px, 6vw, 28px);
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: white;
-  font-size: 20px;
+  font-size: clamp(12px, 4vw, 20px);
 }
 
 .real-ludo .red { background: #e53935; }
@@ -485,25 +437,20 @@ section {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 65px;
-  height: 65px;
+  width: clamp(45px, 17vw, 65px);
+  height: clamp(45px, 17vw, 65px);
   background: white;
   border: 3px solid #00eaff;
   border-radius: 10px;
   display: grid;
   place-items: center;
-  font-size: 35px;
-}
-#ludoGame {
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
+  font-size: clamp(23px, 9vw, 35px);
+  z-index: 2;
 }
 
-#ludoBoard {
-  width: min(78vw, 360px);
-  max-width: 100%;
-  margin: 15px auto;
+#ludoStatus {
+  color: #00eaff;
+  font-weight: bold;
 }
 
 @media (max-width: 600px) {
@@ -511,7 +458,9 @@ section {
     padding: 10px 5px;
   }
 
-  .real-ludo {
-    width: min(78vw, 360px);
+  #ludoGame button {
+    margin: 6px;
+    padding: 12px;
+    font-size: 11px;
   }
 }

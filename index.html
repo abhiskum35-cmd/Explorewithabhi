@@ -48,15 +48,35 @@
     🏎️ NEON RACING
   </button>
 
-  <button class="arcade-tile" onclick="alert('Ludo Coming Soon!')">
-    🎲 LUDO
-  </button>
+ <button class="arcade-tile" onclick="openLudo()">
+  🎲 LUDO
+</button>
 
   <button class="arcade-tile" onclick="alert('Tic Tac Toe Coming Soon!')">
     ❌ TIC TAC TOE
   </button>
 </div>
+<div id="ludoMenu" style="display:none">
+  <h2>🎲 LUDO MODE</h2>
 
+  <button class="arcade-tile" onclick="selectLudoMode(1)">
+    🤖 1 PLAYER vs COMPUTER
+  </button>
+
+  <button class="arcade-tile" onclick="selectLudoMode(2)">
+    👥 2 PLAYERS
+  </button>
+
+  <button class="arcade-tile" onclick="selectLudoMode(3)">
+    👥 3 PLAYERS
+  </button>
+
+  <button class="arcade-tile" onclick="selectLudoMode(4)">
+    👥 4 PLAYERS
+  </button>
+
+  <button onclick="closeLudo()">← ALL GAMES</button>
+</div>
 <div class="arcade-card" id="raceGame" style="display:none">
   <h2>🏎️ NEON RACING</h2>
   <canvas id="raceCanvas" width="320" height="450"></canvas>
@@ -158,7 +178,26 @@ function showGames() {
   document.getElementById("profile").style.display = "none";
   document.getElementById("games").style.display = "block";
 }
+function openLudo() {
+  document.getElementById("gameMenu").style.display = "none";
+  document.getElementById("ludoMenu").style.display = "block";
+  playSound("click");
+}
 
+function closeLudo() {
+  document.getElementById("ludoMenu").style.display = "none";
+  document.getElementById("gameMenu").style.display = "block";
+  playSound("click");
+}
+    function selectLudoMode(players) {
+  playSound("click");
+
+  if (players === 1) {
+    alert("1 Player vs Computer selected!");
+  } else {
+    alert(players + " Players selected!");
+  }
+}
 function openRace() {
   document.getElementById("gameMenu").style.display = "none";
   document.getElementById("raceGame").style.display = "block";

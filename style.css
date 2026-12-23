@@ -291,3 +291,16 @@ section {
     box-shadow: 0 0 25px rgba(0, 234, 255, 0.3);
   }
 }
+/* ARCADE GAME CARD */
+.arcade-card {
+  margin: 25px auto;
+  padding: 20px;
+  max-width: 420px;
+  border: 2px solid #ff4fd8;
+  border-radius: 18px;
+  background: rgba(15, 5, 35, 0.75);
+  box-shadow:
+    0 0 15px #ff00aa,
+    inset 0 0 15px #00eaff;
+  animation: arcadeBorder 3s infinite alternate;
+}

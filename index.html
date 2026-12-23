@@ -1,487 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ExploreWithAbhi</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExploreWithAbhi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#ludoBoard {
+  display:block !important;
+  width:min(90vw,420px) !important;
+  height:auto !important;
+  aspect-ratio:1/1;
+  margin:15px auto;
+  border:2px solid #00eaff;
+  border-radius:18px;
+  background:#100a24;
+  box-shadow:0 0 25px #00eaff;
+}
+#ludoBoard svg {width:100%;height:100%;display:block}
+.ludo-controls {display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#ludoStatus {min-height:28px}
+#ludoGame button {margin:5px}
+.ludo-token {cursor:pointer;stroke:white;stroke-width:2}
+.ludo-token:active {stroke:#00eaff;stroke-width:5}
+</style>
 </head>
 <body>
 
-  <section id="welcome">
-    <h1>WELCOME TO</h1>
-    <h2>ABHISHEK WORLD 🌍</h2>
-    <p>Don't Just Visit, Experience the World of Abhishek!</p>
-   <button class="arcade-enter" onclick="showProfile()">ENTER MY WORLD →</button>
-  </section>
+<section id="welcome">
+<h1>WELCOME TO</h1>
+<h2>ABHISHEK WORLD 🌍</h2>
+<p>Don't Just Visit, Experience the World of Abhishek!</p>
+<button class="arcade-enter" onclick="showProfile()">ENTER MY WORLD →</button>
+</section>
 
-  <section id="profile" style="display:none">
-    <h1>DEVELOPER</h1>
-    <div style="font-size:90px">👤</div>
-   <h2>𝐀𝐛𝐡𝐢⚜️</h2>
-    <p>
-      <a href="https://instagram.com/xabhi.xvn"
-         target="_blank" style="color:#60a5fa">
-        @xabhi.xvn
-      </a>
-    </p>
-   <div>
-<button class="instagram-btn" onclick="window.open('https://instagram.com/xabhi.xvn', '_blank'); playSound('click')">
-    VISIT INSTAGRAM
-  </button>
-     
-  <button class="gamezone-btn" onclick="showGames(); playSound('click')">
-    EXPLORE GAMEZONE →
-  </button>
+<section id="profile" style="display:none">
+<h1>DEVELOPER</h1>
+<div style="font-size:90px">👤</div>
+<h2>𝐀𝐛𝐡𝐢⚜️</h2>
+<p>
+<a href="https://instagram.com/xabhi.xvn" target="_blank" style="color:#60a5fa">@xabhi.xvn</a>
+</p>
+<div>
+<button class="instagram-btn" onclick="window.open('https://instagram.com/xabhi.xvn','_blank');playSound('click')">VISIT INSTAGRAM</button>
+<button class="gamezone-btn" onclick="showGames();playSound('click')">EXPLORE GAMEZONE →</button>
 </div>
-    <div style="text-align:center; margin-top:25px;">
-  <button onclick="document.getElementById('profile').style.display='none'; document.getElementById('welcome').style.display='block'; playSound('click')">
-    ← BACK
-  </button>
+<div style="text-align:center;margin-top:25px">
+<button onclick="document.getElementById('profile').style.display='none';document.getElementById('welcome').style.display='block';playSound('click')">← BACK</button>
 </div>
-  </section>
+</section>
+
 <section id="games" style="display:none">
-  <h1>🎮 GAME ZONE</h1>
-  <p>Welcome to Abhishek's Game Zone!</p>
- <div id="gameMenu">
-  <button class="arcade-tile" onclick="openRace()">
-    🏎️ NEON RACING
-  </button>
+<h1>🎮 GAME ZONE</h1>
+<p>Welcome to Abhishek's Game Zone!</p>
 
- <button class="arcade-tile" onclick="openLudo()">
-  🎲 LUDO
-</button>
-
-  <button class="arcade-tile" onclick="alert('Tic Tac Toe Coming Soon!')">
-    ❌ TIC TAC TOE
-  </button>
+<div id="gameMenu">
+<button class="arcade-tile" onclick="openRace()">🏎️ NEON RACING</button>
+<button class="arcade-tile" onclick="openLudo()">🎲 LUDO</button>
+<button class="arcade-tile" onclick="alert('Tic Tac Toe Coming Soon!')">❌ TIC TAC TOE</button>
 </div>
+
 <div id="ludoMenu" style="display:none">
-  <h2>🎲 LUDO MODE</h2>
-
-  <button class="arcade-tile" onclick="selectLudoMode(1)">
-    🤖 1 PLAYER vs COMPUTER
-  </button>
-
-  <button class="arcade-tile" onclick="selectLudoMode(2)">
-    👥 2 PLAYERS
-  </button>
-
-  <button class="arcade-tile" onclick="selectLudoMode(3)">
-    👥 3 PLAYERS
-  </button>
-
-  <button class="arcade-tile" onclick="selectLudoMode(4)">
-    👥 4 PLAYERS
-  </button>
-
-  <button onclick="closeLudo()">← ALL GAMES</button>
+<h2>🎲 LUDO MODE</h2>
+<button class="arcade-tile" onclick="selectLudoMode(1)">🤖 1 PLAYER vs COMPUTER</button>
+<button class="arcade-tile" onclick="selectLudoMode(2)">👥 2 PLAYERS</button>
+<button class="arcade-tile" onclick="selectLudoMode(3)">👥 3 PLAYERS</button>
+<button class="arcade-tile" onclick="selectLudoMode(4)">👥 4 PLAYERS</button>
+<button onclick="closeLudo()">← ALL GAMES</button>
 </div>
-  <div id="ludoGame" class="arcade-card" style="display:none">
-  <h2>🎲 LUDO GAME</h2>
-  <p id="ludoStatus">Roll the dice!</p>
 
- <div id="ludoBoard" class="real-ludo">
-  <div class="ludo-home red">
-    <span>🔴</span>
-    <span>🔴</span>
-    <span>🔴</span>
-    <span>🔴</span>
-  </div>
-
-  <div class="ludo-home green">
-    <span>🟢</span>
-    <span>🟢</span>
-    <span>🟢</span>
-    <span>🟢</span>
-  </div>
-
-  <div class="ludo-home yellow">
-    <span>🟡</span>
-    <span>🟡</span>
-    <span>🟡</span>
-    <span>🟡</span>
-  </div>
-
-  <div class="ludo-home blue">
-    <span>🔵</span>
-    <span>🔵</span>
-    <span>🔵</span>
-    <span>🔵</span>
-  </div>
-
-  <div class="ludo-center">🏆</div>
+<div id="ludoGame" class="arcade-card" style="display:none">
+<h2>🎲 LUDO GAME</h2>
+<p id="ludoStatus">Roll the dice!</p>
+<div id="ludoBoard"></div>
+<h2 id="diceResult">🎲</h2>
+<div class="ludo-controls">
+<button id="rollLudoButton" onclick="rollLudoDice()">ROLL DICE</button>
+<button onclick="resetLudo()">NEW GAME</button>
+<button onclick="closeLudoGame()">← EXIT LUDO</button>
 </div>
-  <h2 id="diceResult">🎲</h2>
-  <button onclick="rollLudoDice()">ROLL DICE</button>
-  <button onclick="closeLudoGame()">← EXIT LUDO</button>
+<p id="ludoHelp">Roll a 6 to bring a token out. Then tap a token to move.</p>
 </div>
+
 <div class="arcade-card" id="raceGame" style="display:none">
-  <h2>🏎️ NEON RACING</h2>
-  <canvas id="raceCanvas" width="320" height="450"></canvas>
-
-  <div>
-    <button onclick="moveCar('left')">⬅️ LEFT</button>
-    <button onclick="moveCar('right')">RIGHT ➡️</button>
-  </div>
-
-  <p id="raceScore">Score: 0</p>
-  <br>
-  <button onclick="startRace()">START RACE</button>
-  <button onclick="closeRace()">← ALL GAMES</button>
+<h2>🏎️ NEON RACING</h2>
+<canvas id="raceCanvas" width="320" height="450"></canvas>
+<div>
+<button onclick="moveCar('left')">⬅️ LEFT</button>
+<button onclick="moveCar('right')">RIGHT ➡️</button>
+</div>
+<p id="raceScore">Score: 0</p>
+<br>
+<button onclick="startRace()">START RACE</button>
+<button onclick="closeRace()">← ALL GAMES</button>
 </div>
 
 <button onclick="backToProfile()">← BACK</button>
 </section>
-  <script>
-    function showProfile() {
-     
-  document.getElementById("welcome").style.display = "none";
-  document.getElementById("profile").style.display = "block";
-}
-let musicOscillators = [];
-let musicGainNode;
 
-let musicTimer;
-let musicStep = 0;
-
-function toggleMusic() {
-  const btn = document.getElementById("musicBtn");
-
-  if (musicTimer) {
-    clearInterval(musicTimer);
-    musicTimer = null;
-    btn.innerText = "🎵 MUSIC ON";
-    return;
-  }
-
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-
-  audioCtx.resume();
-
-  const melody = [
-    440, 523.25, 659.25, 523.25,
-    392, 440, 523.25, 659.25,
-    493.88, 587.33, 659.25, 587.33,
-    392, 493.88, 523.25, 440
-  ];
-
-function playNote() {
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-
-  osc.type = "triangle";
-  osc.frequency.value = melody[musicStep];
-
-  gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-  gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001, audioCtx.currentTime + 0.35
-  );
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start();
-  osc.stop(audioCtx.currentTime + 0.4);
-
-  // Soft bass beat
-  const bass = audioCtx.createOscillator();
-  const bassGain = audioCtx.createGain();
-
-  bass.type = "sine";
-  bass.frequency.value = 55;
-
-  bassGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-  bassGain.gain.exponentialRampToValueAtTime(
-    0.001, audioCtx.currentTime + 0.25
-  );
-
-  bass.connect(bassGain);
-  bassGain.connect(audioCtx.destination);
-
-  bass.start();
-  bass.stop(audioCtx.currentTime + 0.3);
-
-  musicStep = (musicStep + 1) % melody.length;
+<script>
+function showProfile(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("profile").style.display="block";
 }
 
-  playNote();
-  musicTimer = setInterval(playNote, 350);
-
-  btn.innerText = "🔇 MUSIC OFF";
-}
-function showGames() {
-  document.getElementById("profile").style.display = "none";
-  document.getElementById("games").style.display = "block";
-}
-function openLudo() {
-  document.getElementById("gameMenu").style.display = "none";
-  document.getElementById("ludoMenu").style.display = "block";
-  playSound("click");
-}
-
-function closeLudo() {
-  document.getElementById("ludoMenu").style.display = "none";
-  document.getElementById("gameMenu").style.display = "block";
-  playSound("click");
-}
-    let ludoPlayers = 1;
-
-function selectLudoMode(players) {
-  ludoPlayers = players;
-
-  document.getElementById("ludoMenu").style.display = "none";
-  document.getElementById("ludoGame").style.display = "block";
-
-  document.getElementById("ludoStatus").innerText =
-    players === 1 ? "YOU vs COMPUTER" : players + " PLAYERS";
-
-  playSound("click");
-}
-    function startLudoGame() {
-  document.getElementById("ludoMenu").style.display = "none";
-  document.getElementById("ludoGame").style.display = "block";
-}
-function rollLudoDice() {
-  const dice = Math.floor(Math.random() * 6) + 1;
-
-  document.getElementById("diceResult").innerText = "🎲 " + dice;
-  document.getElementById("ludoStatus").innerText =
-    "You rolled " + dice + "!";
-
-  playSound("click");
-}
-
-function closeLudoGame() {
-  document.getElementById("ludoGame").style.display = "none";
-  document.getElementById("ludoMenu").style.display = "block";
-  playSound("click");
-}
-function openRace() {
-  document.getElementById("gameMenu").style.display = "none";
-  document.getElementById("raceGame").style.display = "block";
-  playSound("click");
-  drawRace();
-}
-
-function closeRace() {
-  raceRunning = false;
-  stopEngine();
-
-  document.getElementById("raceGame").style.display = "none";
-  document.getElementById("gameMenu").style.display = "block";
-
-  playSound("click");
-}
-
-function backToProfile() {
-  raceRunning = false;
-  stopEngine();
-  document.getElementById("games").style.display = "none";
-  document.getElementById("profile").style.display = "block";
+function showGames(){
+ document.getElementById("profile").style.display="none";
+ document.getElementById("games").style.display="block";
 }
 
 let audioCtx;
-let engineOsc;
-let engineGain;
+let musicTimer;
+let musicStep=0;
 
-function startEngine() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-
-  audioCtx.resume();
-
-  if (engineOsc) return;
-
-  engineOsc = audioCtx.createOscillator();
-  engineGain = audioCtx.createGain();
-
-  engineOsc.type = "sawtooth";
-  engineOsc.frequency.value = 90;
-  engineGain.gain.value = 0.035;
-
-  engineOsc.connect(engineGain);
-  engineGain.connect(audioCtx.destination);
-  engineOsc.start();
+function toggleMusic(){
+ const btn=document.getElementById("musicBtn");
+ if(musicTimer){
+  clearInterval(musicTimer);
+  musicTimer=null;
+  btn.innerText="🎵 MUSIC ON";
+  return;
+ }
+ if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ audioCtx.resume();
+ const melody=[440,523.25,659.25,523.25,392,440,523.25,659.25,493.88,587.33,659.25,587.33,392,493.88,523.25,440];
+ function playNote(){
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type="triangle";
+  osc.frequency.value=melody[musicStep];
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(.06,audioCtx.currentTime+.04);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.35);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+.4);
+  musicStep=(musicStep+1)%melody.length;
+ }
+ playNote();
+ musicTimer=setInterval(playNote,350);
+ btn.innerText="🔇 MUSIC OFF";
 }
 
-function stopEngine() {
-  if (engineOsc) {
-    engineOsc.stop();
-    engineOsc = null;
-    engineGain = null;
-  }
+function playSound(type){
+ if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ audioCtx.resume();
+ const oscillator=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ oscillator.connect(gain);gain.connect(audioCtx.destination);
+ oscillator.frequency.value=type==="crash"?65:550;
+ oscillator.type=type==="crash"?"square":"sine";
+ gain.gain.value=type==="crash"?.15:.05;
+ oscillator.start();
+ gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.3);
+ oscillator.stop(audioCtx.currentTime+.3);
 }
-document.addEventListener("click", function(event) {
-  const target = event.target.closest("h1, h2, p, a");
 
-  if (!target) return;
-
-  target.classList.remove("textTap");
-  void target.offsetWidth;
-  target.classList.add("textTap");
-
-  playSound("click");
+document.addEventListener("click",function(event){
+ const target=event.target.closest("h1,h2,p,a");
+ if(!target)return;
+ target.classList.remove("textTap");
+ void target.offsetWidth;
+ target.classList.add("textTap");
+ playSound("click");
 });
-function playSound(type) {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
 
-  audioCtx.resume();
+/* LUDO GAME */
+const ludoColors=["red","green","yellow","blue"];
+const ludoHex={red:"#e53935",green:"#16a34a",yellow:"#eab308",blue:"#2563eb"};
+const ludoNames={red:"RED",green:"GREEN",yellow:"YELLOW",blue:"BLUE"};
+const ludoStarts={red:0,green:13,yellow:26,blue:39};
+const safeCells=[0,8,13,21,26,34,39,47];
 
-  const oscillator = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
+let ludoPlayers=1;
+let activeColors=[];
+let ludoTurn=0;
+let ludoDice=0;
+let ludoRolled=false;
+let ludoFinished=false;
+let ludoTokens={};
+let ludoScores={};
+let computerTimer=null;
 
-  oscillator.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  oscillator.frequency.value = type === "crash" ? 65 : 550;
-  oscillator.type = type === "crash" ? "square" : "sine";
-  gain.gain.value = type === "crash" ? 0.15 : 0.05;
-
-  oscillator.start();
-  gain.gain.exponentialRampToValueAtTime(
-    0.001, audioCtx.currentTime + 0.3
-  );
-  oscillator.stop(audioCtx.currentTime + 0.3);
+/* Circular 52-cell track */
+const ludoPath=[];
+for(let i=0;i<52;i++){
+ const angle=(-90+i*360/52)*Math.PI/180;
+ ludoPath.push({
+  x:7.5+5.6*Math.cos(angle),
+  y:7.5+5.6*Math.sin(angle)
+ });
 }
 
-let raceRunning = false;
-let carX = 140;
-let obstacles = [];
-let score = 0;
-let raceFrame;
-let roadOffset = 0;
+function openLudo(){
+ document.getElementById("gameMenu").style.display="none";
+ document.getElementById("ludoMenu").style.display="block";
+ playSound("click");
+}
+function closeLudo(){
+ document.getElementById("ludoMenu").style.display="none";
+ document.getElementById("gameMenu").style.display="block";
+ playSound("click");
+}
 
-const canvas = document.getElementById("raceCanvas");
-const ctx = canvas.getContext("2d");
+function selectLudoMode(players){
+ ludoPlayers=players;
+ document.getElementById("ludoMenu").style.display="none";
+ document.getElementById("ludoGame").style.display="block";
+ resetLudo();
+ playSound("click");
+}
 
-function drawRace() {
-  ctx.fillStyle = "#07111f";
-  ctx.fillRect(0, 0, 320, 450);
+function resetLudo(){
+ clearTimeout(computerTimer);
+ activeColors=ludoPlayers===1?["red","blue"]:ludoColors.slice(0,ludoPlayers);
+ ludoTurn=0;
+ ludoDice=0;
+ ludoRolled=false;
+ ludoFinished=false;
+ ludoTokens={};
+ ludoScores={};
+ activeColors.forEach(color=>{
+  ludoTokens[color]=[-1,-1,-1,-1];
+  ludoScores[color]=0;
+ });
+ document.getElementById("diceResult").innerText="🎲";
+ document.getElementById("ludoHelp").innerText="Roll a 6 to bring a token out. Then tap a token to move.";
+ renderLudo();
+ updateLudoStatus();
+}
 
-  ctx.fillStyle = "#303744";
-  ctx.fillRect(35, 0, 250, 450);
+function currentLudoColor(){return activeColors[ludoTurn];}
+function isComputerTurn(){return ludoPlayers===1&&currentLudoColor()==="blue";}
 
-  ctx.fillStyle = "#00eaff";
-  ctx.fillRect(35, 0, 4, 450);
-  ctx.fillRect(281, 0, 4, 450);
+function updateLudoStatus(){
+ const color=currentLudoColor();
+ document.getElementById("ludoStatus").innerText=
+  ludoFinished?"🏆 GAME FINISHED!":
+  (isComputerTurn()?"🤖 COMPUTER TURN":"🎮 "+ludoNames[color]+" PLAYER TURN")+
+  (ludoRolled?" — Select a token":" — Roll the dice");
+ document.getElementById("rollLudoButton").disabled=ludoRolled||ludoFinished||isComputerTurn();
+}
 
-  ctx.fillStyle = "white";
-  for (let y = -40; y < 450; y += 90) {
-    ctx.fillRect(157, y + roadOffset, 6, 45);
-  }
+function rollLudoDice(){
+ if(ludoRolled||ludoFinished||isComputerTurn())return;
+ doLudoRoll();
+}
 
-  roadOffset = (roadOffset + 5) % 90;
+function doLudoRoll(){
+ ludoDice=Math.floor(Math.random()*6)+1;
+ ludoRolled=true;
+ document.getElementById("diceResult").innerText="🎲 "+ludoDice;
+ playSound("click");
+ const color=currentLudoColor();
+ const movable=ludoTokens[color].some(pos=>pos===-1?ludoDice===6:pos<57&&pos+ludoDice<=57);
+ if(!movable){
+  document.getElementById("ludoStatus").innerText=ludoNames[color]+" rolled "+ludoDice+" — No move available!";
+  setTimeout(nextLudoTurn,900);
+  return;
+ }
+ updateLudoStatus();
+ renderLudo();
+ if(isComputerTurn()){
+  computerTimer=setTimeout(computerMove,850);
+ }
+}
 
-  // Player sports car
-  ctx.fillStyle = "#00eaff";
-  ctx.beginPath();
-  ctx.moveTo(carX + 20, 365);
-  ctx.lineTo(carX + 5, 385);
-  ctx.lineTo(carX + 5, 425);
-  ctx.lineTo(carX + 35, 425);
-  ctx.lineTo(carX + 35, 385);
-  ctx.closePath();
-  ctx.fill();
+function chooseLudoToken(color,index){
+ if(ludoFinished||!ludoRolled||color!==currentLudoColor()||isComputerTurn())return;
+ moveLudoToken(color,index);
+}
 
-  ctx.fillStyle = "#10243c";
-  ctx.fillRect(carX + 11, 382, 18, 25);
-
-  ctx.fillStyle = "#fff799";
-  ctx.fillRect(carX + 7, 368, 8, 5);
-  ctx.fillRect(carX + 25, 368, 8, 5);
-
-  // Traffic
-  obstacles.forEach(function(o) {
-    ctx.fillStyle = "#ff3366";
-    ctx.fillRect(o.x + 5, o.y, 30, 60);
-    ctx.fillStyle = "#182033";
-    ctx.fillRect(o.x + 10, o.y + 12, 20, 18);
-    ctx.fillStyle = "#ffcc00";
-    ctx.fillRect(o.x + 7, o.y + 52, 7, 5);
-    ctx.fillRect(o.x + 26, o.y + 52, 7, 5);
+function moveLudoToken(color,index){
+ let pos=ludoTokens[color][index];
+ if(pos===-1){
+  if(ludoDice!==6)return;
+  pos=0;
+ }else{
+  if(pos+ludoDice>57)return;
+  pos+=ludoDice;
+ }
+ ludoTokens[color][index]=pos;
+ ludoRolled=false;
+ const globalPos=(ludoStarts[color]+pos)%52;
+ let captured=false;
+ if(pos<51&&!safeCells.includes(globalPos)){
+  activeColors.forEach(other=>{
+   if(other===color)return;
+   ludoTokens[other].forEach((otherPos,j)=>{
+    if(otherPos>=0&&otherPos<51&&(ludoStarts[other]+otherPos)%52===globalPos){
+     ludoTokens[other][j]=-1;
+     captured=true;
+    }
+   });
   });
+ }
+ if(captured)document.getElementById("ludoHelp").innerText="💥 Token captured! Sent back home.";
+ if(ludoTokens[color].every(p=>p===57)){
+  ludoFinished=true;
+  document.getElementById("ludoStatus").innerText="🏆 "+ludoNames[color]+" PLAYER WINS!";
+  renderLudo();
+  return;
+ }
+ renderLudo();
+ if(ludoDice===6){
+  document.getElementById("ludoStatus").innerText=ludoNames[color]+" rolled 6! Roll again.";
+  updateLudoStatus();
+ }else{
+  nextLudoTurn();
+ }
 }
 
-function startRace() {
-  if (raceRunning) return;
-
-  raceRunning = true;
-  startEngine();
-  carX = 140;
-  obstacles = [];
-  score = 0;
-
-  function gameLoop() {
-    if (!raceRunning) return;
-
-    if (Math.random() < 0.025) {
-      obstacles.push({
-        x: Math.random() < 0.5 ? 65 : 215,
-        y: -60
-      });
-    }
-
-    obstacles.forEach(function(o) {
-      o.y += 5;
-
-      if (
-        o.y + 60 > 365 &&
-        o.y < 430 &&
-        carX < o.x + 40 &&
-        carX + 40 > o.x
-      ) {
-        raceRunning = false;
-        stopEngine();
-        playSound("crash");
-        alert("GAME OVER! Score: " + score);
-      }
-    });
-
-    obstacles = obstacles.filter(function(o) {
-      if (o.y > 450) {
-        score++;
-        return false;
-      }
-      return true;
-    });
-
-    document.getElementById("raceScore").innerText =
-      "Score: " + score;
-
-    drawRace();
-
-    if (raceRunning) {
-      raceFrame = requestAnimationFrame(gameLoop);
-    }
-  }
-
-  gameLoop();
+function nextLudoTurn(){
+ if(ludoFinished)return;
+ ludoRolled=false;
+ ludoTurn=(ludoTurn+1)%activeColors.length;
+ updateLudoStatus();
+ renderLudo();
+ if(isComputerTurn()){
+  computerTimer=setTimeout(doComputerRoll,900);
+ }
 }
 
-function moveCar(direction) {
-  if (!raceRunning) return;
+function doComputerRoll(){
+ if(!isComputerTurn()||ludoFinished)return;
+ doLudoRoll();
+}
 
-  playSound("click");
+function computerMove(){
+ if(!isComputerTurn()||!ludoRolled)return;
+ const color=currentLudoColor();
+ const choices=ludoTokens[color].map((pos,index)=>({pos,index}))
+ .filter(t=>t.pos===-1?ludoDice===6:t.pos<57&&t.pos+ludoDice<=57);
+ if(!choices.length){nextLudoTurn();return;}
+ choices.sort((a,b)=>b.pos-a.pos);
+ moveLudoToken(color,choices[0].index);
+}
 
-  if (direction === "left" && carX > 65) {
-    carX -= 75;
-  }
+/* Draw board and tokens */
+function renderLudo(){
+ let svg='<svg viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">';
+ svg+='<rect width="15" height="15" rx=".5" fill="#15102c"/>';
+ svg+='<circle cx="7.5" cy="7.5" r="5.9" fill="none" stroke="#64748b" stroke-width="1.15"/>';
+ ludoPath.forEach((point,i)=>{
+  const safe=safeCells.includes(i);
+  svg+=`<circle cx="${point.x}" cy="${point.y}" r=".23" fill="${safe?"#facc15":"#dbeafe"}" stroke="#64748b" stroke-width=".06"/>`;
+ });
+ const homes={red:[2.1,2.1],green:[12.9,2.1],yellow:[12.9,12.9],blue:[2.1,12.9]};
+ Object.keys(homes).forEach(color=>{
+  const [x,y]=homes[color];
+  svg+=`<rect x="${x-1.2}" y="${y-1.2}" width="2.4" height="2.4" rx=".3" fill="${ludoHex[color]}" stroke="white" stroke-width=".12"/>`;
+  svg+=`<circle cx="${x}" cy="${y}" r=".65" fill="#fff" opacity=".22"/>`;
+ });
+ svg+='<circle cx="7.5" cy="7.5" r="1.15" fill="#fff" stroke="#00eaff" stroke-width=".12"/>';
+ svg+='<text x="7.5" y="7.78" text-anchor="middle" font-size=".75">🏆</text>';
 
-  if (direction === "right" && carX < 215) {
-    carX += 75;
-  }
+ activeColors.forEach(color=>{
+  ludoTokens[color].forEach((pos,index)=>{
+   let x,y;
+   if(pos===-1){
+    const home=homes[color];
+    const offsets=[[-.55,-.55],[.55,-.55],[-.55,.55],[.55,.55]];
+    x=home[0]+offsets[index][0];
+    y=home[1]+offsets[index][1];
+   }else if(pos===57){
+    x=7.5+(index-1.5)*.3;
+    y=7.5;
+   }else if(pos>=51){
+    const angle=(ludoStarts[color]*360/52-90)*Math.PI/180;
+    const distance=5.6-(pos-50)*.75;
+    x=7.5+distance*Math.cos(angle);
+    y=7.5+distance*Math.sin(angle);
+   }else{
+    const point=ludoPath[(ludoStarts[color]+pos)%52];
+    x=point.x;y=point.y;
+   }
+   const isCurrent=color===currentLudoColor();
+   svg+=`<circle class="ludo-token" cx="${x}" cy="${y}" r=".32" fill="${ludoHex[color]}" onclick="chooseLudoToken('${color}',${index})"/>`;
+  });
+ });
+ svg+='</svg>';
+ document.getElementById("ludoBoard").innerHTML=svg;
+}
 
+function closeLudoGame(){
+ clearTimeout(computerTimer);
+ document.getElementById("ludoGame").style.display="none";
+ document.getElementById("ludoMenu").style.display="block";
+ playSound("click");
+}
+
+/* RACING GAME */
+function openRace(){
+ document.getElementById("gameMenu").style.display="none";
+ document.getElementById("raceGame").style.display="block";
+ playSound("click");
+ drawRace();
+}
+function closeRace(){
+ raceRunning=false;
+ stopEngine();
+ document.getElementById("raceGame").style.display="none";
+ document.getElementById("gameMenu").style.display="block";
+ playSound("click");
+}
+function backToProfile(){
+ raceRunning=false;
+ stopEngine();
+ clearTimeout(computerTimer);
+ document.getElementById("games").style.display="none";
+ document.getElementById("profile").style.display="block";
+}
+
+let engineOsc,engineGain;
+function startEngine(){
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ audioCtx.resume();
+ if(engineOsc)return;
+ engineOsc=audioCtx.createOscillator();
+ engineGain=audioCtx.createGain();
+ engineOsc.type="sawtooth";
+ engineOsc.frequency.value=90;
+ engineGain.gain.value=.035;
+ engineOsc.connect(engineGain);
+ engineGain.connect(audioCtx.destination);
+ engineOsc.start();
+}
+function stopEngine(){
+ if(engineOsc){
+  engineOsc.stop();
+  engineOsc=null;
+  engineGain=null;
+ }
+}
+
+let raceRunning=false,carX=140,obstacles=[],score=0,raceFrame,roadOffset=0;
+const canvas=document.getElementById("raceCanvas");
+const ctx=canvas.getContext("2d");
+
+function drawRace(){
+ ctx.fillStyle="#07111f";ctx.fillRect(0,0,320,450);
+ ctx.fillStyle="#303744";ctx.fillRect(35,0,250,450);
+ ctx.fillStyle="#00eaff";ctx.fillRect(35,0,4,450);ctx.fillRect(281,0,4,450);
+ ctx.fillStyle="white";
+ for(let y=-40;y<450;y+=90)ctx.fillRect(157,y+roadOffset,6,45);
+ roadOffset=(roadOffset+5)%90;
+ ctx.fillStyle="#00eaff";
+ ctx.beginPath();
+ ctx.moveTo(carX+20,365);ctx.lineTo(carX+5,385);
+ ctx.lineTo(carX+5,425);ctx.lineTo(carX+35,425);
+ ctx.lineTo(carX+35,385);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#10243c";ctx.fillRect(carX+11,382,18,25);
+ ctx.fillStyle="#fff799";ctx.fillRect(carX+7,368,8,5);ctx.fillRect(carX+25,368,8,5);
+ obstacles.forEach(o=>{
+  ctx.fillStyle="#ff3366";ctx.fillRect(o.x+5,o.y,30,60);
+  ctx.fillStyle="#182033";ctx.fillRect(o.x+10,o.y+12,20,18);
+  ctx.fillStyle="#ffcc00";ctx.fillRect(o.x+7,o.y+52,7,5);ctx.fillRect(o.x+26,o.y+52,7,5);
+ });
+}
+
+function startRace(){
+ if(raceRunning)return;
+ raceRunning=true;startEngine();carX=140;obstacles=[];score=0;
+ function gameLoop(){
+  if(!raceRunning)return;
+  if(Math.random()<.025)obstacles.push({x:Math.random()<.5?65:215,y:-60});
+  obstacles.forEach(o=>{
+   o.y+=5;
+   if(o.y+60>365&&o.y<430&&carX<o.x+40&&carX+40>o.x){
+    raceRunning=false;stopEngine();playSound("crash");
+    alert("GAME OVER! Score: "+score);
+   }
+  });
+  obstacles=obstacles.filter(o=>{
+   if(o.y>450){score++;return false;}
+   return true;
+  });
+  document.getElementById("raceScore").innerText="Score: "+score;
   drawRace();
+  if(raceRunning)raceFrame=requestAnimationFrame(gameLoop);
+ }
+ gameLoop();
 }
-  </script>
+function moveCar(direction){
+ if(!raceRunning)return;
+ playSound("click");
+ if(direction==="left"&&carX>65)carX-=75;
+ if(direction==="right"&&carX<215)carX+=75;
+ drawRace();
+}
+</script>
+
 <button id="musicBtn" onclick="toggleMusic()">🎵 MUSIC ON</button>
 </body>
-  
 </html>

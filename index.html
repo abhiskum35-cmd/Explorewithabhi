@@ -155,7 +155,11 @@ function playNote() {
   btn.innerText = "🔇 MUSIC OFF";
 }
 function showGames() {
-  function openRace() {
+  document.getElementById("profile").style.display = "none";
+  document.getElementById("games").style.display = "block";
+}
+
+function openRace() {
   document.getElementById("gameMenu").style.display = "none";
   document.getElementById("raceGame").style.display = "block";
   playSound("click");
@@ -170,9 +174,6 @@ function closeRace() {
   document.getElementById("gameMenu").style.display = "block";
 
   playSound("click");
-}
-  document.getElementById("profile").style.display = "none";
-  document.getElementById("games").style.display = "block";
 }
 
 function backToProfile() {

@@ -246,3 +246,48 @@ button:hover {
     0 0 18px #ff4fd8,
     0 0 35px #00eaff;
 }
+/* ANIMATED RETRO SUNSET */
+body {
+  background-size: 200% 200%;
+  animation: sunsetMove 10s ease-in-out infinite alternate;
+}
+
+@keyframes sunsetMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+/* NEON ARCADE STARS */
+body::before {
+  background-image:
+    radial-gradient(#ff4fd8 1.5px, transparent 1.5px),
+    radial-gradient(#00eaff 1px, transparent 1px),
+    radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 75px 75px, 110px 110px, 145px 145px;
+  opacity: 0.5;
+  animation: stars 12s linear infinite;
+}
+/* ARCADE GLOW BORDER */
+section {
+  padding: 25px;
+  border: 1px solid rgba(255, 79, 216, 0.35);
+  border-radius: 20px;
+  box-shadow:
+    0 0 15px rgba(255, 0, 170, 0.15),
+    inset 0 0 15px rgba(0, 234, 255, 0.08);
+  animation: arcadeBorder 3s ease-in-out infinite alternate;
+}
+
+@keyframes arcadeBorder {
+  from {
+    border-color: rgba(255, 79, 216, 0.3);
+    box-shadow: 0 0 12px rgba(255, 0, 170, 0.15);
+  }
+  to {
+    border-color: rgba(0, 234, 255, 0.7);
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.3);
+  }
+}

@@ -340,3 +340,21 @@ section {
     filter: brightness(1);
   }
 }
+/* ARCADE ENTER BUTTON */
+.arcade-enter {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #ff4fd8;
+  background: linear-gradient(120deg, #32105e, #9d174d);
+  box-shadow: 0 0 15px #ff4fd8, 0 0 30px #00eaff;
+  animation: enterGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes enterGlow {
+  from {
+    box-shadow: 0 0 10px #ff4fd8;
+  }
+  to {
+    box-shadow: 0 0 25px #ff4fd8, 0 0 40px #00eaff;
+  }
+}

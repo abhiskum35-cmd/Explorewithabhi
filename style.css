@@ -422,3 +422,53 @@ section {
   color: #00eaff;
   font-weight: bold;
 }
+/* LUDO BOARD LAYOUT */
+.real-ludo {
+  width: min(90vw, 360px);
+  aspect-ratio: 1;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  position: relative;
+  border: 5px solid white;
+  box-shadow: 0 0 25px #00eaff;
+}
+
+.real-ludo .ludo-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  border: 2px solid white;
+  padding: 18px;
+}
+
+.real-ludo .ludo-home span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  font-size: 20px;
+}
+
+.real-ludo .red { background: #e53935; }
+.real-ludo .green { background: #16a34a; }
+.real-ludo .yellow { background: #eab308; }
+.real-ludo .blue { background: #2563eb; }
+
+.ludo-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65px;
+  height: 65px;
+  background: white;
+  border: 3px solid #00eaff;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}

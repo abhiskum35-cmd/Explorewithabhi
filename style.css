@@ -368,3 +368,13 @@ section {
 .instagram-btn:hover {
   box-shadow: 0 0 25px #ff4fd8, 0 0 40px #833ab4;
 }
+/* GAMEZONE NEON BUTTON */
+.gamezone-btn {
+  border-color: #00eaff;
+  background: linear-gradient(135deg, #082f49, #164e63);
+  box-shadow: 0 0 15px #00eaff;
+}
+
+.gamezone-btn:hover {
+  box-shadow: 0 0 25px #00eaff, 0 0 40px #2563eb;
+}

@@ -378,18 +378,47 @@ section {
 .gamezone-btn:hover {
   box-shadow: 0 0 25px #00eaff, 0 0 40px #2563eb;
 }
-function rollLudoDice() {
-  const dice = Math.floor(Math.random() * 6) + 1;
-
-  document.getElementById("diceResult").innerText = "🎲 " + dice;
-  document.getElementById("ludoStatus").innerText =
-    "You rolled " + dice + "!";
-
-  playSound("click");
+/* PROPER LUDO BOARD */
+#ludoBoard {
+  width: min(90vw, 360px);
+  aspect-ratio: 1;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  border: 5px solid white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #00eaff;
 }
 
-function closeLudoGame() {
-  document.getElementById("ludoGame").style.display = "none";
-  document.getElementById("ludoMenu").style.display = "block";
-  playSound("click");
+.ludo-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 3px solid white;
+}
+
+.ludo-home::after {
+  content: "●  ●\A ●  ●";
+  white-space: pre;
+  font-size: 35px;
+  line-height: 1.5;
+  color: white;
+  background: #fff;
+  border: 10px solid rgba(255,255,255,0.7);
+  border-radius: 12px;
+  padding: 12px;
+  text-shadow: 0 0 5px black;
+}
+
+.ludo-home.red { background: #e53935; }
+.ludo-home.green { background: #16a34a; }
+.ludo-home.yellow { background: #eab308; }
+.ludo-home.blue { background: #2563eb; }
+
+#ludoStatus {
+  color: #00eaff;
+  font-weight: bold;
 }

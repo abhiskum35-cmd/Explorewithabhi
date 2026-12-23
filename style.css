@@ -319,3 +319,24 @@ section {
   border-color: #ff4fd8;
   box-shadow: 0 0 25px #ff4fd8;
 }
+/* ARCADE ENTRY ANIMATION */
+#welcome {
+  animation: arcadeEntry 1.2s ease-out;
+}
+
+@keyframes arcadeEntry {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+    filter: brightness(2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}

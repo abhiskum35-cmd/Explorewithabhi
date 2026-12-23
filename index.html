@@ -43,27 +43,36 @@
 <section id="games" style="display:none">
   <h1>🎮 GAME ZONE</h1>
   <p>Welcome to Abhishek's Game Zone!</p>
-  <div class="arcade-card">
-  <div id="raceGame">
+ <div id="gameMenu">
+  <button class="arcade-tile" onclick="openRace()">
+    🏎️ NEON RACING
+  </button>
+
+  <button class="arcade-tile" onclick="alert('Ludo Coming Soon!')">
+    🎲 LUDO
+  </button>
+
+  <button class="arcade-tile" onclick="alert('Tic Tac Toe Coming Soon!')">
+    ❌ TIC TAC TOE
+  </button>
+</div>
+
+<div class="arcade-card" id="raceGame" style="display:none">
   <h2>🏎️ NEON RACING</h2>
   <canvas id="raceCanvas" width="320" height="450"></canvas>
-    <div>
-  <button onclick="moveCar('left')">⬅️ LEFT</button>
-  <button onclick="moveCar('right')">RIGHT ➡️</button>
-</div>
-<p id="raceScore">Score: 0</p>
+
+  <div>
+    <button onclick="moveCar('left')">⬅️ LEFT</button>
+    <button onclick="moveCar('right')">RIGHT ➡️</button>
+  </div>
+
+  <p id="raceScore">Score: 0</p>
   <br>
   <button onclick="startRace()">START RACE</button>
+  <button onclick="closeRace()">← ALL GAMES</button>
 </div>
-<div>
-<button class="arcade-tile" onclick="alert('Ludo Coming Soon!')">
-  🎲 LUDO
-</button>
 
-<button class="arcade-tile" onclick="alert('Tic Tac Toe Coming Soon!')">
-  ❌ TIC TAC TOE
-</button>
-  <button onclick="backToProfile()">← BACK</button>
+<button onclick="backToProfile()">← BACK</button>
 </section>
   <script>
     function showProfile() {
@@ -146,6 +155,22 @@ function playNote() {
   btn.innerText = "🔇 MUSIC OFF";
 }
 function showGames() {
+  function openRace() {
+  document.getElementById("gameMenu").style.display = "none";
+  document.getElementById("raceGame").style.display = "block";
+  playSound("click");
+  drawRace();
+}
+
+function closeRace() {
+  raceRunning = false;
+  stopEngine();
+
+  document.getElementById("raceGame").style.display = "none";
+  document.getElementById("gameMenu").style.display = "block";
+
+  playSound("click");
+}
   document.getElementById("profile").style.display = "none";
   document.getElementById("games").style.display = "block";
 }

@@ -358,3 +358,13 @@ section {
     box-shadow: 0 0 25px #ff4fd8, 0 0 40px #00eaff;
   }
 }
+/* INSTAGRAM NEON BUTTON */
+.instagram-btn {
+  border-color: #ff4fd8;
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  box-shadow: 0 0 15px #ff4fd8;
+}
+
+.instagram-btn:hover {
+  box-shadow: 0 0 25px #ff4fd8, 0 0 40px #833ab4;
+}

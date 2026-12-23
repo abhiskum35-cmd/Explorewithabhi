@@ -18,10 +18,11 @@ body {
   color: white;
   font-family: 'Poppins', sans-serif;
 
-  background:
-    radial-gradient(ellipse at 20% 30%, #26105c 0%, transparent 45%),
-    radial-gradient(ellipse at 80% 70%, #071e57 0%, transparent 45%),
-    #050510;
+ background:
+  radial-gradient(ellipse at 50% 75%, #7e1c78 0%, transparent 40%),
+  radial-gradient(ellipse at 20% 20%, #32105e 0%, transparent 45%),
+  radial-gradient(ellipse at 85% 30%, #102d75 0%, transparent 45%),
+  linear-gradient(180deg, #090018 0%, #19052e 55%, #050b25 100%);
 
   animation: backgroundGlow 8s ease-in-out infinite alternate;
 }
@@ -194,4 +195,54 @@ button:active {
 #profile button:active {
   transform: translateY(-5px) scale(1.03);
   box-shadow: 0 0 22px #00eaff;
+}
+/* RETRO ARCADE NEON GRID */
+body::after {
+  content: "";
+  position: fixed;
+  left: -50%;
+  bottom: -35%;
+  width: 200%;
+  height: 65%;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 220, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 220, 255, 0.45) 1px, transparent 1px);
+  background-size: 45px 35px;
+  transform: perspective(250px) rotateX(55deg);
+  transform-origin: top;
+  animation: arcadeGrid 4s linear infinite;
+}
+
+@keyframes arcadeGrid {
+  from { background-position: 0 0; }
+  to { background-position: 0 35px; }
+}/* RETRO SUNSET GLOW */
+h1 {
+  text-shadow:
+    0 0 10px #ff4fd8,
+    0 0 25px #ff00aa;
+}
+
+h2 {
+  color: #ff72df;
+  text-shadow:
+    0 0 10px #ff00aa,
+    0 0 25px #ff4fd8,
+    0 0 45px #8b5cf6;
+}
+
+button {
+  border-color: #ff4fd8;
+  background: linear-gradient(120deg, #271052, #8b176f);
+  box-shadow:
+    0 0 12px #ff00aa,
+    0 0 25px #4c1d95;
+}
+
+button:hover {
+  box-shadow:
+    0 0 18px #ff4fd8,
+    0 0 35px #00eaff;
 }

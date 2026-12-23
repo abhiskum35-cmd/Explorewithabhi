@@ -304,3 +304,18 @@ section {
     inset 0 0 15px #00eaff;
   animation: arcadeBorder 3s infinite alternate;
 }
+/* ARCADE GAME TILES */
+.arcade-tile {
+  margin: 15px;
+  min-width: 150px;
+  border: 2px solid #00eaff;
+  background: linear-gradient(135deg, #18052f, #42105e);
+  box-shadow: 0 0 12px #00eaff;
+  transition: all 0.3s ease;
+}
+
+.arcade-tile:hover {
+  transform: translateY(-6px) scale(1.05);
+  border-color: #ff4fd8;
+  box-shadow: 0 0 25px #ff4fd8;
+}

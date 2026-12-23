@@ -378,3 +378,18 @@ section {
 .gamezone-btn:hover {
   box-shadow: 0 0 25px #00eaff, 0 0 40px #2563eb;
 }
+function rollLudoDice() {
+  const dice = Math.floor(Math.random() * 6) + 1;
+
+  document.getElementById("diceResult").innerText = "🎲 " + dice;
+  document.getElementById("ludoStatus").innerText =
+    "You rolled " + dice + "!";
+
+  playSound("click");
+}
+
+function closeLudoGame() {
+  document.getElementById("ludoGame").style.display = "none";
+  document.getElementById("ludoMenu").style.display = "block";
+  playSound("click");
+}
